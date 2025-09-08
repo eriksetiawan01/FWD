@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Menu</title>
+    <style>
+      body {
+        margin: 0;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      }
+
+      nav {
+        height: 100vh;
+        background: #31708f;
+        display: flex;
+        align-items: center; 
+        gap: 20px; 
+        justify-content: center; 
+        box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
+      }
+
+      nav a {
+        color: white;
+        text-decoration: none;
+        margin: 10px 0;
+        font-weight: 500;
+        font-size: 18px;
+        transition: color 0.3s, border-bottom 0.3s;
+        padding-bottom: 4px;
+      }
+
+      nav a:hover {
+        color: #ffdd57;
+        border-bottom: 2px solid #ffdd57;
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <a href="home.html" target="main">Home</a>
+      <a href="study.html" target="main">My Study</a>
+      <a href="gallery.html" target="main">Gallery</a>
+    </nav>
+  </body>
+</html>

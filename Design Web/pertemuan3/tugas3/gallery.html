@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Gallery</title>
+    <style>
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background: #f4f6f9;
+        margin: 0;
+        padding: 30px;
+        text-align: center;
+      }
+
+      h2 {
+        color: #2c3e50;
+        margin-bottom: 20px;
+      }
+
+      .gallery {
+        background: #fff;
+        border-radius: 12px;
+        padding: 15px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        display: inline-block;
+      }
+
+      img {
+        margin: 0 10px;
+        border-radius: 8px;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+        transition: transform 0.3s;
+      }
+
+      img:hover {
+        transform: scale(1.1);
+      }
+    </style>
+  </head>
+  <body>
+    <h2>Gallery</h2>
+    <div class="gallery">
+      <marquee behavior="scroll" direction="left" scrollamount="5" onmouseover="this.stop();" onmouseout="this.start();">
+        <!-- gambar lokal -->
+        <img src="assets/gambar 1.jpg" width="150" height="100" alt="Gambar 1" />
+        <img src="assets/gambar 2.jpg" width="150" height="100" alt="Gambar 2" />
+        <img src="assets/gambar 3.jpg" width="150" height="100" alt="Gambar 3" />
+        <!-- gambar eksternal -->
+        <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=400" width="150" height="100" alt="Pantai Unsplash" />
+        <img src="https://images.unsplash.com/photo-1503264116251-35a269479413?w=400" width="150" height="100" alt="Pemandangan Unsplash" />
+        <img src="https://images.unsplash.com/photo-1503264116251-35a269479413?w=400" width="150" height="100" alt="Pemandangan Unsplash" />
+      </marquee>
+    </div>
+  </body>
+</html>
