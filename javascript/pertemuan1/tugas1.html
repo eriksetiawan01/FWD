@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tugas 1 - JavaScript</title>
+</head>
+<body>
+  <h2>Tugas 1 - Javascript</h2>
+  <p>Nama : Erik Setiawan</p> <br>
+  
+
+  <script>
+    // Fungsi untuk menghitung luas persegi panjang
+    // Rumus: panjang * lebar
+    function luasPersegiPanjang(panjang, lebar) {
+      return panjang * lebar;
+    }
+
+    // Fungsi untuk menghitung luas bujur sangkar
+    // Rumus: sisi * sisi
+    function luasBujurSangkar(sisi) {
+      return sisi * sisi;
+    }
+
+    // Fungsi untuk menghitung luas segitiga
+    // Rumus: 1/2 * alas * tinggi
+    function luasSegitiga(alas, tinggi) {
+      return 0.5 * alas * tinggi;
+    }
+
+    // nilai parameter
+    let panjang = 10;
+    let lebar = 5;
+    let sisi = 6;
+    let alas = 8;
+    let tinggi = 4;
+
+    // menghitung hasil
+    let hasilPersegiPanjang = luasPersegiPanjang(panjang, lebar);
+    let hasilBujurSangkar = luasBujurSangkar(sisi);
+    let hasilSegitiga = luasSegitiga(alas, tinggi);
+
+    // Menampilkan hasil
+    document.write("<p>Luas Persegi Panjang dengan panjang " + panjang + " dan lebar " + lebar + " = <b>" + hasilPersegiPanjang + "</b></p>");
+    document.write("<p>Luas Bujur Sangkar dari sisi " + sisi + " = <b>" + hasilBujurSangkar + "</b></p>");
+    document.write("<p>Luas Segitiga dengan alas " + alas + " dan tinggi " + tinggi + " = <b>" + hasilSegitiga + "</b></p>");
+  </script>
+</body>
+</html>
