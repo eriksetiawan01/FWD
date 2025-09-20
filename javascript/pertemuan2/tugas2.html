@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tugas 2 - JavaScript</title>
+    <style>
+      table {
+        border-collapse: collapse;
+        width: 80%;
+        margin: 20px auto;
+        font-family: Arial, sans-serif;
+      }
+      thead {
+        background-color: #f26440;
+      }
+      th,
+      td {
+        border: 1px solid #555;
+        padding: 8px 12px;
+        text-align: center;
+      }
+      tfoot {
+        font-weight: bold;
+        background-color: #1e90ff;
+      }
+    </style>
+  </head>
+  <body>
+    <h2 style="text-align: center">Data Pegawai</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Nama Pegawai</th>
+          <th>Umur</th>
+          <th>Jabatan</th>
+          <th>Status</th>
+          <th>Gaji Pokok</th>
+          <th>Tunjangan Jabatan</th>
+          <th>BPJS</th>
+          <th>Tunjangan Keluarga</th>
+        </tr>
+      </thead>
+      <tbody id="data-pegawai"></tbody>
+      <tfoot id="total-gaji"></tfoot>
+    </table>
+
+    <script>
+      // Data pegawai
+      const pegawaiList = [
+        { nama: "Dodi Prayodi", umur: 25, jabatan: "Manajer", status: "Menikah" },
+        { nama: "Siti Aminah", umur: 22, jabatan: "Asisten Manajer", status: "Belum Menikah" },
+        { nama: "Budi Santoso", umur: 23, jabatan: "Staff", status: "Menikah" },
+      ];
+
+      // Format rupiah
+      const formatRupiah = (angka) => "Rp " + angka.toLocaleString("id-ID");
+
+      let tbody = document.getElementById("data-pegawai");
+      let totalSemuaGaji = 0;
+
+      // Looping data pegawai
+      pegawaiList.forEach((p) => {
+        // Menentukan gaji pokok
+        let gapok;
+        if (p.jabatan.toLowerCase() === "manajer") {
+          gapok = 15000000;
+        } else if (p.jabatan.toLowerCase() === "asisten manajer") {
+          gapok = 10000000;
+        } else if (p.jabatan.toLowerCase() === "staff") {
+          gapok = 5000000;
+        } else {
+          gapok = 0;
+        }
+
+        let tunjanganJabatan = 0.15 * gapok;
+        let bpjs = 0.1 * gapok;
+        let tunjanganKeluarga = p.status.toLowerCase() === "menikah" ? 0.2 * gapok : 0;
+
+        let totalGaji = gapok + tunjanganJabatan + bpjs + tunjanganKeluarga;
+        totalSemuaGaji += totalGaji;
+
+        // Menambahkan baris ke tabel
+        tbody.innerHTML += `
+        <tr>
+          <td>${p.nama}</td>
+          <td>${p.umur}</td>
+          <td>${p.jabatan}</td>
+          <td>${p.status}</td>
+          <td>${formatRupiah(gapok)}</td>
+          <td>${formatRupiah(tunjanganJabatan)}</td>
+          <td>${formatRupiah(bpjs)}</td>
+          <td>${formatRupiah(tunjanganKeluarga)}</td>
+        </tr>
+      `;
+      });
+
+      // Menampilkan total keseluruhan gaji
+      document.getElementById("total-gaji").innerHTML = `
+      <tr>
+        <td colspan="7">Total Seluruh Gaji Pegawai</td>
+        <td>${formatRupiah(totalSemuaGaji)}</td>
+      </tr>
+    `;
+    </script>
+  </body>
+</html>
