@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Manajemen Produk | Tugas 5 Javascript</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        margin: 20px;
+      }
+      h2 {
+        margin-bottom: 10px;
+      }
+      button {
+        margin: 5px;
+        padding: 8px 12px;
+        border: none;
+        background: #4caf50;
+        color: white;
+        cursor: pointer;
+        border-radius: 5px;
+      }
+      button:hover {
+        background: #45a049;
+      }
+      #output {
+        margin-top: 20px;
+        padding: 10px;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+        background: #f9f9f9;
+      }
+      .produk-item {
+        margin: 5px 0;
+        padding: 5px;
+        border-bottom: 1px solid #eee;
+      }
+    </style>
+  </head>
+  <body>
+    <h2>Manajemen Produk</h2>
+    <button id="tampil">Tampilkan Produk</button>
+    <button id="tambah">Tambah Produk</button>
+    <button id="hapus">Hapus Produk ID 2</button>
+
+    <div id="output"></div>
+
+    <script>
+      // **Data Produk**
+      let produkList = [
+        { id: 1, nama: "Laptop", harga: 12000000 },
+        { id: 2, nama: "Smartphone", harga: 5000000 },
+        { id: 3, nama: "Tablet", harga: 7000000 },
+        { id: 4, nama: "Headphone", harga: 1500000 },
+        { id: 5, nama: "Smartwatch", harga: 2500000 },
+      ];
+
+      // **Event Handler**
+      const eventHandler = {
+        tambah: (id, nama, harga) => tambahProduk(id, nama, harga),
+        hapus: (...id) => hapusProduk(...id),
+        tampil: () => tampilkanProduk(),
+      };
+
+      // **Menambahkan Produk dengan Spread Operator**
+      function tambahProduk(id, nama, harga) {
+        const produkBaru = { id, nama, harga };
+        produkList = [...produkList, produkBaru];
+        alert(`Produk ${nama} berhasil ditambahkan!`);
+      }
+
+      // **Menghapus Produk dengan Rest Parameter**
+      function hapusProduk(...idProduk) {
+        idProduk.forEach((id) => {
+          produkList = produkList.filter((produk) => produk.id !== id);
+          alert(`Produk dengan id ${id} berhasil dihapus`);
+        });
+      }
+
+      // **Menampilkan Produk dengan Destructuring ke Halaman**
+      function tampilkanProduk() {
+        const output = document.getElementById("output");
+        output.innerHTML = "<h3>Daftar Produk Saat Ini:</h3>";
+
+        if (produkList.length === 0) {
+          output.innerHTML += "<p><i>Tidak ada produk tersedia</i></p>";
+          return;
+        }
+
+        produkList.forEach(({ id, nama, harga }) => {
+          const div = document.createElement("div");
+          div.classList.add("produk-item");
+          div.textContent = `ID: ${id}, Nama: ${nama}, Harga: Rp${harga}`;
+          output.appendChild(div);
+        });
+      }
+
+      // --- Event Listener ---
+      document.addEventListener("DOMContentLoaded", () => {
+        document.getElementById("tampil").addEventListener("click", () => {
+          eventHandler.tampil();
+        });
+
+        document.getElementById("tambah").addEventListener("click", () => {
+          eventHandler.tambah(6, "Camera", 4500000);
+          eventHandler.tampil();
+        });
+
+        document.getElementById("hapus").addEventListener("click", () => {
+          eventHandler.hapus(2);
+          eventHandler.tampil();
+        });
+
+        // tampilkan awal
+        eventHandler.tampil();
+      });
+    </script>
+  </body>
+</html>
