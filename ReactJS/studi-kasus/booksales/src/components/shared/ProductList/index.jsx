@@ -1,7 +1,6 @@
-import React from "react";
+function ProductList() {
 
-function Home() {
-  const bestSellers = [
+    const bestSellers = [
     {
       id: 1,
       title: "Atomic Habits",
@@ -27,24 +26,9 @@ function Home() {
       img: "https://library.nurulfikri.ac.id/lib/minigalnano/createthumb.php?filename=../../images/docs/Cover_Depan_Insecurity_Is_My_Middle_Name.jpg.jpg&width=300",
     },
   ];
-
+  
   return (
-    <div className="container">
-      {/* Hero */}
-      <div className="row p-4 pb-0 pe-lg-0 pt-lg-5 align-items-center rounded-3 border shadow-lg my-5">
-        <div className="col-lg-7 p-3 p-lg-5 pt-lg-3">
-          <h1 className="display-4 fw-bold lh-1 text-body-emphasis">Atomic Habits: Perubahan Kecil yang Memberikan Hasil Luar Biasa</h1>
-          <p className="lead">Cara mudah dan terbukti untuk membentuk kebiasaan baik dan menghilangkan kebiasaan buruk.</p>
-          <div className="d-grid gap-2 d-md-flex justify-content-md-start mb-4 mb-lg-3">
-            <button className="btn btn-primary btn-lg px-4 me-md-2 fw-bold">Buy Now</button>
-            <button className="btn btn-outline-secondary btn-lg px-4">Detail</button>
-          </div>
-        </div>
-        <div className="col-lg-4 offset-lg-1 p-0 shadow-lg">
-          <img className="rounded-lg-3 w-100 h-100" style={{ objectFit: "cover" }} src="https://library.nurulfikri.ac.id/lib/minigalnano/createthumb.php?filename=../../images/docs/Buku_Atomic_Habits.jpg.jpg&width=720" alt="Atomic Habits" />
-        </div>
-      </div>
-
+    <>
       {/* Best Seller */}
       <section className="py-5 text-center container">
         <div className="row py-lg-5">
@@ -87,8 +71,8 @@ function Home() {
           </div>
         </div>
       </div>
-    </div>
+    </>
   );
 }
 
-export default Home;
+export default ProductList;
