@@ -24,7 +24,7 @@ export default function AdminGenres() {
   };
 
   const handleDelete = async (id) => {
-      const confirmDelete = window.confirm("Are you sure you want to delete this book?");
+      const confirmDelete = window.confirm("Are you sure you want to delete this genre?");
   
       if (confirmDelete) {
         await deleteGenre(id);

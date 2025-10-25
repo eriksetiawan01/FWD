@@ -24,7 +24,7 @@ export default function AdminAuthors() {
   };
 
   const handleDelete = async (id) => {
-        const confirmDelete = window.confirm("Are you sure you want to delete this book?");
+        const confirmDelete = window.confirm("Are you sure you want to delete this author?");
     
         if (confirmDelete) {
           await deleteAuthor(id);
